@@ -8,7 +8,7 @@ from .serializers import ShortURLSerializer
 
 
 class ShortURLViewSet(viewsets.ModelViewSet):
-    queryset = ShortURL.objects.all().order_by('-created_at')
+    queryset = ShortURL.objects.all().order_by('-created_at')[:10]
     serializer_class = ShortURLSerializer
 
     def create(self, request, *args, **kwargs):
