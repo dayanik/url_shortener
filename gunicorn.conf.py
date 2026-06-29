@@ -1,10 +1,19 @@
+# gunicorn.conf.py
+
 bind = "0.0.0.0:8000"
-workers = 10
-# Access log - records incoming HTTP requests
-accesslog = "./gunicorn.access.log"
-# Error log - records Gunicorn server goings-on
-errorlog = "./gunicorn.error.log"
-# Whether to send Django output to the error log 
-capture_output = True
-# How verbose the Gunicorn error logs should be 
+
+workers = 4
+
+worker_class = "sync"
+
+timeout = 30
+
+keepalive = 5
+
 loglevel = "info"
+
+accesslog = "./noerror.logs"
+errorlog = "./error.logs"
+
+capture_output = True
+enable_stdio_inheritance = True

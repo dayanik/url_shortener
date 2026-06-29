@@ -1,0 +1,36 @@
+services:
+  db:
+    image: postgres:16.8-alpine
+    environment:
+      POSTGRES_USER: ${db_user}
+      POSTGRES_PASSWORD: ${db_pswd}
+      POSTGRES_DB: ${db_name}
+      PGDATA: ${db_pgdata}
+    volumes:
+      - pgdata:/var/lib/postgresql/data/pgdata
+
+  redis:
+    image: redis:7-alpine
+    ports:
+      - "6379:6379"
+    command: redis-server --appendonly yes
+    volumes:
+      - redisdata:/data
+
+  app:
+    build: .
+    environment:
+      db_user: ${db_user}
+      db_pswd: ${db_pswd}
+      db_name: ${db_name}
+      db_host: db
+      db_port: 5432
+    depends_on:
+      - db
+      - redis
+    ports:
+     - "8000:8000"
+
+volumes:
+  pgdata:
+  redisdata:

@@ -17,7 +17,7 @@ def random_url():
 
 class URLShortenerUser(HttpUser):
     host = 'http://127.0.0.1:8000'
-    wait_time = between(1, 3)
+    wait_time = between(0.1, 0.5)
 
     @task(1)
     def create_short_url(self):
