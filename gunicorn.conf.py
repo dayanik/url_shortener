@@ -10,10 +10,10 @@ timeout = 30
 
 keepalive = 5
 
-loglevel = "info"
+loglevel = "debug"
 
-accesslog = "./noerror.logs"
-errorlog = "./error.logs"
+accesslog = "-"
+errorlog = "-"
 
 capture_output = True
 enable_stdio_inheritance = True

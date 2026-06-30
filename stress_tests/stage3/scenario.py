@@ -16,8 +16,8 @@ def random_url():
 
 
 class URLShortenerUser(HttpUser):
-    host = 'http://127.0.0.1:8000'
-    wait_time = between(0.1, 0.5)
+    host = 'http://45.150.38.151'
+    wait_time = between(1, 3)
 
     @task(1)
     def create_short_url(self):
@@ -50,3 +50,7 @@ class URLShortenerUser(HttpUser):
 
         code = random.choice(code_pool)
         self.client.get(f"/{code}/", allow_redirects=False, name='/urls/')
+
+    #@task
+    def get_nginx(self):
+        self.client.get('')
